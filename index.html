@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4ec">
+  <title>12. Sınıf Yazılı Konuları</title>
+  <link rel="stylesheet" href="stil.css">
+  <script defer src="veri.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow">1. DÖNEM · 2. YAZILI</p>
+      <h1 id="title">Yazılı Konuları<span>.</span></h1>
+      <div class="stamp" aria-hidden="true"><span>12</span><span>SINIF</span></div>
+    </section>
+    <section class="picker" aria-labelledby="lessons-title">
+      <h2 id="lessons-title">Dersler</h2>
+      <nav id="lessons" aria-label="Ders seçimi"></nav>
+    </section>
+    <section class="panel" aria-labelledby="subject-title">
+      <div class="panel-head">
+        <div><p class="eyebrow" id="scenario"></p><h2 id="subject-title"></h2></div>
+        <strong id="question-total"></strong>
+      </div>
+      <div class="controls">
+        <div class="filters" role="group" aria-label="Kazanım kapsamı">
+          <button type="button" data-filter="exam" aria-pressed="true">Soru ayrılanlar</button>
+          <button type="button" data-filter="all" aria-pressed="false">Tümü</button>
+        </div>
+        <input type="search" id="search" aria-label="Seçili derste konu veya kazanım ara" placeholder="Konu veya kazanım ara">
+      </div>
+      <p id="results" role="status"></p>
+      <div id="topics"></div>
+    </section>
+    <noscript>Konuları görüntülemek için tarayıcında JavaScript’i etkinleştir.</noscript>
+    <footer>Kaynak · 1. Dönem 2. Yazılı Konuları 12. sınıf MEB çalışma kitabı</footer>
+  </main>
+</body>
+</html>
