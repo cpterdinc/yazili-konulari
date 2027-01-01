@@ -1,42 +1,193 @@
 <!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f4ec">
-  <title>12. Sınıf Yazılı Konuları</title>
-  <link rel="stylesheet" href="stil.css">
-  <script defer src="veri.js"></script>
-  <script defer src="site.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="İzmir Fen Lisesi Ocak 2027 öğle menüsü ve 12. sınıf sınav takvimi.">
+<title>İFL Menu-Takvim</title>
+<style>
+:root{color-scheme:light;--paper:#f7f5ef;--white:#fffefa;--ink:#182b26;--muted:#50625b;--line:#dedfd4;--mint:#dfecdf;--green:#194b3a;--orange:#f7e6d2}
+*{box-sizing:border-box}html{scroll-padding-top:5.5rem}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}a{color:inherit}svg{width:1.35rem;height:1.35rem;flex:none}button{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #9d4b19;outline-offset:4px}
+.wrap{width:min(1120px,calc(100% - 3rem));margin:auto}.top{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}.bar,.brand,nav{display:flex;align-items:center}.bar{justify-content:space-between;gap:1rem;min-height:70px}.brand{gap:.65rem;font-weight:750;text-decoration:none;font-size:.95rem}.mark{background:var(--green);color:white;border-radius:9px;padding:.43rem .55rem;font-size:.8rem;letter-spacing:.04em}nav{gap:clamp(.7rem,3vw,2rem)}nav a{font-size:.88rem;font-weight:650;text-decoration:none}nav a:hover,.exam-link:hover{text-decoration:underline}
+section{margin:2.75rem 0}.heading{display:flex;align-items:center;gap:.85rem}.heading h2{font:normal clamp(2rem,5vw,3rem)/1.1 Georgia,serif;margin:0;letter-spacing:-.045em}.emblem{display:grid;place-items:center;width:2.7rem;height:2.7rem;background:var(--mint);color:var(--green);border-radius:12px}.exams .emblem{background:var(--orange);color:#813f1c}.sub{margin:.55rem 0 1rem;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.card{border:1px solid var(--line);border-radius:14px;background:var(--white);padding:1rem;min-width:0}.date{display:flex;gap:.7rem;align-items:center;border-bottom:1px solid var(--line);padding-bottom:.75rem}.date time{width:3.15rem;min-height:3.2rem;display:grid;place-content:center;text-align:center;background:var(--mint);color:var(--green);border-radius:9px;line-height:1.05;flex:none}.date strong{font-size:1.45rem;font-weight:760}.date time span{font-size:.62rem;font-weight:750;letter-spacing:.08em;margin-top:.18rem}.date h3{font-size:1rem;margin:0}.exam-link{margin-left:auto;font-size:.7rem;color:var(--green);text-decoration:none;text-align:right}.card ul{margin:.7rem 0 0;padding-left:1.12rem;color:#31443d}.card li+li{margin-top:.2rem}.card li::marker{color:#69947b}.exams time{background:var(--orange);color:#813f1c}.exams ul{list-style:none;padding:0}.exams li{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem}.exams li span{white-space:nowrap;color:#813f1c;font-size:.77rem;font-weight:650}.note{margin-top:1rem;padding:.8rem 1rem;border-left:3px solid #bc8059;background:#f4ebe0;color:#5d4436}.note p{margin:.2rem 0}footer{border-top:1px solid var(--line);padding:1.25rem 0;color:var(--muted);font-size:.83rem}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:530px){.wrap{width:calc(100% - 1.5rem)}.bar{min-height:60px}.brand,nav a{font-size:.76rem}.brand{gap:.4rem}.mark{padding:.35rem}.grid{grid-template-columns:1fr}section{margin:2rem 0}}@media print{.top,.card{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}}
+@media screen and (max-width:530px){
+  html{scroll-padding-top:calc(7rem + env(safe-area-inset-top))}
+  body{padding-bottom:env(safe-area-inset-bottom)}
+  .wrap{width:auto;margin-inline:max(1rem,env(safe-area-inset-left)) max(1rem,env(safe-area-inset-right))}
+  .top{padding-top:env(safe-area-inset-top)}
+  .bar{display:grid;gap:0;padding-top:.35rem}
+  .brand{min-height:44px;font-size:.96rem;width:fit-content}
+  nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
+  nav a{display:grid;place-items:center;min-height:44px;font-size:.88rem;text-align:center}
+  section{margin:1.5rem 0 2rem}
+  .heading h2{font-size:2rem}
+  .sub{font-size:.92rem}
+  .card{padding:.9rem 1rem}
+  .card ul{line-height:1.55}
+  .exam-link{display:flex;align-items:center;min-height:44px;font-size:.75rem}
+}
+@media screen and (max-width:950px) and (orientation:landscape) and (max-height:500px){
+  html{scroll-padding-top:1rem}
+  .top{position:static}
+  .wrap{width:auto;margin-inline:max(1rem,env(safe-area-inset-left)) max(1rem,env(safe-area-inset-right))}
+  body{padding-bottom:env(safe-area-inset-bottom)}
+}
+[hidden]{display:none!important}
+.calendar-head,.calendar-actions,.legend{display:flex;align-items:center;gap:.5rem}
+.calendar-head{justify-content:space-between;flex-wrap:wrap;margin-bottom:.85rem}
+.calendar-head h1,#selected-date{font:normal clamp(1.55rem,5vw,2.35rem)/1.2 Georgia,serif;margin:0}
+.calendar-actions button,.calendar-grid button{background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:9px;min-height:44px}
+.calendar-actions button{padding:.35rem .65rem;font-size:.85rem}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(3px,1vw,8px);text-align:center}
+.weekday{font-size:.72rem;color:var(--muted);font-weight:650}
+.calendar-grid button{display:grid;place-content:center;justify-items:center;gap:.2rem;padding:.2rem;min-width:0;font-weight:650}
+.calendar-grid button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.calendar-grid button[aria-current=date]{box-shadow:inset 0 0 0 2px #55846d}
+.dots{display:flex;gap:4px;min-height:6px}.dot{display:inline-block;width:6px;height:6px;border-radius:50%}.meal{background:#7fa98a}.exam{background:#d78948}
+.legend{margin:.65rem 0 1.4rem;color:var(--muted);font-size:.8rem;gap:1rem}
+#takvim{margin-bottom:.8rem}#menu,#sinav{margin-top:1rem}
+.calendar-active #menu .grid,.calendar-active #sinav .grid{grid-template-columns:minmax(0,1fr)}
+.empty{color:var(--muted);margin:.6rem 0}
+@media print{#takvim,.empty,.calendar-active #takvim{display:none!important}.calendar-active .card[hidden]{display:block!important}}
+#yazili-konulari{display:none}
+#yazili-konulari:target{display:block}
+#yazili-konulari iframe{display:block;width:100%;height:70vh;height:70dvh;min-height:16rem;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+@media print{#yazili-konulari:target{display:none}}
+</style>
 </head>
 <body>
-  <main class="wrap">
-    <section class="hero" aria-labelledby="title">
-      <p class="eyebrow">1. DÖNEM · 2. YAZILI</p>
-      <h1 id="title">Yazılı Konuları<span>.</span></h1>
-      <div class="stamp" aria-hidden="true"><span>12</span><span>SINIF</span></div>
-    </section>
-    <section class="picker" aria-labelledby="lessons-title">
-      <h2 id="lessons-title">Dersler</h2>
-      <nav id="lessons" aria-label="Ders seçimi"></nav>
-    </section>
-    <section class="panel" aria-labelledby="subject-title">
-      <div class="panel-head">
-        <div><p class="eyebrow" id="scenario"></p><h2 id="subject-title"></h2></div>
-        <strong id="question-total"></strong>
-      </div>
-      <div class="controls">
-        <div class="filters" role="group" aria-label="Kazanım kapsamı">
-          <button type="button" data-filter="exam" aria-pressed="true">Soru ayrılanlar</button>
-          <button type="button" data-filter="all" aria-pressed="false">Tümü</button>
-        </div>
-        <input type="search" id="search" aria-label="Seçili derste konu veya kazanım ara" placeholder="Konu veya kazanım ara">
-      </div>
-      <p id="results" role="status"></p>
-      <div id="topics"></div>
-    </section>
-    <noscript>Konuları görüntülemek için tarayıcında JavaScript’i etkinleştir.</noscript>
-    <footer>Kaynak · 1. Dönem 2. Yazılı Konuları 12. sınıf MEB çalışma kitabı</footer>
-  </main>
+<header class="top"><div class="wrap bar"><a class="brand" href="#baslangic"><span class="mark" aria-hidden="true">İFL</span> İFL Menu-Takvim</a><nav aria-label="Sayfa bölümleri"><a href="#menu">Öğle menüsü</a><a href="#sinav">Sınav takvimi</a><a href="#yazili-konulari">Yazılı konuları</a></nav></div></header>
+<main class="wrap" id="baslangic">
+<section id="takvim" aria-labelledby="calendar-title" hidden>
+  <div class="calendar-head">
+    <h1 id="calendar-title"></h1>
+    <div class="calendar-actions">
+      <button type="button" id="january">Ocak 2027</button>
+      <button type="button" id="today">Bugün</button>
+    </div>
+  </div>
+  <div class="calendar-grid" id="calendar-days" role="group" aria-labelledby="calendar-title"></div>
+  <div class="legend"><span><i class="dot meal"></i> Öğle menüsü</span><span><i class="dot exam"></i> Sınav</span></div>
+  <h2 id="selected-date" aria-live="polite"></h2>
+</section>
+<section id="menu" aria-label="Öğle menüsü">
+<p class="empty" id="empty-meal" hidden>Bu gün için öğle menüsü yok.</p><div class="grid"><article class="card" data-day="1"><div class="date"><time datetime="2027-01-01"><strong>01</strong><span>OCAK</span></time><h3>Cuma</h3></div><ul><li>Peynir</li><li>Yeşil ve siyah zeytin</li><li>Domates</li><li>Salatalık</li><li>Bal</li><li>Tereyağı</li><li>Vişne veya çilek reçeli</li><li>Çokokrem</li><li>Tahin</li><li>Pekmez</li><li>Çay</li><li>Omlet</li></ul></article>
+<article class="card" data-day="4"><div class="date"><time datetime="2027-01-04"><strong>04</strong><span>OCAK</span></time><h3>Pazartesi</h3><a class="exam-link" href="#sinav">Sınav günü ↗</a></div><ul><li>Tavuk suyu çorbası</li><li>Kuru fasulye</li><li>Pirinç pilavı</li><li>Turşu</li></ul></article>
+<article class="card" data-day="5"><div class="date"><time datetime="2027-01-05"><strong>05</strong><span>OCAK</span></time><h3>Salı</h3><a class="exam-link" href="#sinav">Sınav günü ↗</a></div><ul><li>Mercimek çorbası</li><li>Balık (palamut)</li><li>Salata</li><li>İrmik helvası</li></ul></article>
+<article class="card" data-day="6"><div class="date"><time datetime="2027-01-06"><strong>06</strong><span>OCAK</span></time><h3>Çarşamba</h3></div><ul><li>Tarhana çorbası</li><li>Pide</li><li>Salata</li><li>Ayran</li></ul></article>
+<article class="card" data-day="7"><div class="date"><time datetime="2027-01-07"><strong>07</strong><span>OCAK</span></time><h3>Perşembe</h3><a class="exam-link" href="#sinav">Sınav günü ↗</a></div><ul><li>Ezogelin çorbası</li><li>Tavuk baget</li><li>Domates soslu makarna</li><li>Ayran</li></ul></article>
+<article class="card" data-day="8"><div class="date"><time datetime="2027-01-08"><strong>08</strong><span>OCAK</span></time><h3>Cuma</h3><a class="exam-link" href="#sinav">Sınav günü ↗</a></div><ul><li>Domates çorbası</li><li>Yeşil mercimek yemeği</li><li>Pirinç pilavı</li><li>Yoğurt</li></ul></article>
+<article class="card" data-day="11"><div class="date"><time datetime="2027-01-11"><strong>11</strong><span>OCAK</span></time><h3>Pazartesi</h3><a class="exam-link" href="#sinav">Sınav günü ↗</a></div><ul><li>Tarhana çorbası</li><li>Nohut</li><li>Bulgur pilavı</li><li>Turşu</li></ul></article>
+<article class="card" data-day="12"><div class="date"><time datetime="2027-01-12"><strong>12</strong><span>OCAK</span></time><h3>Salı</h3><a class="exam-link" href="#sinav">Sınav günü ↗</a></div><ul><li>Mercimek çorbası</li><li>Zeytinyağlı bamya</li><li>Arpa şehriye pilavı</li><li>Şekerpare</li></ul></article>
+<article class="card" data-day="13"><div class="date"><time datetime="2027-01-13"><strong>13</strong><span>OCAK</span></time><h3>Çarşamba</h3></div><ul><li>Yayla çorbası</li><li>Tepsi kebabı</li><li>Makarna</li><li>Kadayıflı muhallebi</li></ul></article>
+<article class="card" data-day="14"><div class="date"><time datetime="2027-01-14"><strong>14</strong><span>OCAK</span></time><h3>Perşembe</h3></div><ul><li>Tarhana çorbası</li><li>Tavuklu nohutlu pilav</li><li>Ayran</li></ul></article>
+<article class="card" data-day="15"><div class="date"><time datetime="2027-01-15"><strong>15</strong><span>OCAK</span></time><h3>Cuma</h3></div><ul><li>Ezogelin çorbası</li><li>Mantı</li><li>Yoğurt</li><li>Portakal</li></ul></article>
+<article class="card" data-day="18"><div class="date"><time datetime="2027-01-18"><strong>18</strong><span>OCAK</span></time><h3>Pazartesi</h3></div><ul><li>Tarhana çorbası</li><li>Tavuk sote</li><li>Makarna</li><li>Mandalina</li></ul></article>
+<article class="card" data-day="19"><div class="date"><time datetime="2027-01-19"><strong>19</strong><span>OCAK</span></time><h3>Salı</h3></div><ul><li>Mercimek çorbası</li><li>Çiftlik kebabı</li><li>Pirinç pilavı</li><li>Salata</li></ul></article>
+<article class="card" data-day="20"><div class="date"><time datetime="2027-01-20"><strong>20</strong><span>OCAK</span></time><h3>Çarşamba</h3></div><ul><li>Domates çorbası</li><li>Patates oturtma</li><li>Erişte</li><li>Yoğurt</li></ul></article>
+<article class="card" data-day="21"><div class="date"><time datetime="2027-01-21"><strong>21</strong><span>OCAK</span></time><h3>Perşembe</h3></div><ul><li>Tarhana çorbası</li><li>Tavuklu nohutlu pilav</li><li>Ayran</li></ul></article>
+<article class="card" data-day="22"><div class="date"><time datetime="2027-01-22"><strong>22</strong><span>OCAK</span></time><h3>Cuma</h3></div><ul><li>Ezogelin çorbası</li><li>Mantı</li><li>Yoğurt</li><li>Salata</li></ul></article></div>
+</section>
+<section id="sinav" class="exams" aria-labelledby="sinav-title">
+<div class="heading"><span class="emblem"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h2m4 0h2"/></svg></span><h2 id="sinav-title">Sınav takvimi</h2></div>
+<p class="sub">12. sınıf · 2026–2027 · 1. dönem 2. sınavları</p>
+<p class="empty" id="empty-exam" hidden>Bu gün için sınav yok.</p><div class="grid"><article class="card" data-day="4"><div class="date"><time datetime="2027-01-04"><strong>04</strong><span>OCAK</span></time><h3>Pazartesi</h3></div><ul><li>Fizik<span>2. ders</span></li></ul></article>
+<article class="card" data-day="5"><div class="date"><time datetime="2027-01-05"><strong>05</strong><span>OCAK</span></time><h3>Salı</h3></div><ul><li>Biyoloji<span>2. ders</span></li><li>İnkılap Tarihi<span>4. ders</span></li></ul></article>
+<article class="card" data-day="7"><div class="date"><time datetime="2027-01-07"><strong>07</strong><span>OCAK</span></time><h3>Perşembe</h3></div><ul><li>Kimya<span>2. ders</span></li></ul></article>
+<article class="card" data-day="8"><div class="date"><time datetime="2027-01-08"><strong>08</strong><span>OCAK</span></time><h3>Cuma</h3></div><ul><li>Din Kültürü ve Ahlak Bilgisi<span>2. ders</span></li><li>Türk Dili ve Edebiyatı<span>4. ders</span></li></ul></article>
+<article class="card" data-day="11"><div class="date"><time datetime="2027-01-11"><strong>11</strong><span>OCAK</span></time><h3>Pazartesi</h3></div><ul><li>İngilizce<span>2. ders</span></li></ul></article>
+<article class="card" data-day="12"><div class="date"><time datetime="2027-01-12"><strong>12</strong><span>OCAK</span></time><h3>Salı</h3></div><ul><li>Matematik<span>2. ders</span></li><li>Seçmeli Matematik<span>4. ders</span></li></ul></article></div>
+<aside class="note" aria-label="Sınav uygulama bilgisi"><p>Tek sınav olan günlerde 2. ders, iki sınav olan günlerde 2. ve 4. ders.</p></aside>
+</section>
+<section id="yazili-konulari" aria-label="Yazılı konuları">
+  <iframe src="./yazili-konulari/index.html" title="Yazılı konuları" loading="lazy"></iframe>
+</section>
+</main>
+<footer><div class="wrap">İzmir Fen Lisesi · Ocak 2027</div></footer>
+<script>
+const calendar = document.querySelector('#takvim');
+const calendarDays = document.querySelector('#calendar-days');
+const calendarTitle = document.querySelector('#calendar-title');
+const selectedDate = document.querySelector('#selected-date');
+const menus = [...document.querySelectorAll('#menu .card')];
+const exams = [...document.querySelectorAll('#sinav .card')];
+const today = new Date();
+const monthFormat = new Intl.DateTimeFormat('tr-TR', { month: 'long', year: 'numeric' });
+const dateFormat = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'full' });
+
+function selectDate(date) {
+  const january = date.getFullYear() === 2027 && date.getMonth() === 0;
+  const day = String(date.getDate());
+  selectedDate.textContent = dateFormat.format(date);
+
+  for (const button of calendarDays.querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.day === day));
+  }
+
+  for (const [cards, message] of [[menus, '#empty-meal'], [exams, '#empty-exam']]) {
+    let hasEntry = false;
+    for (const card of cards) {
+      card.hidden = !january || card.dataset.day !== day;
+      hasEntry ||= !card.hidden;
+    }
+    document.querySelector(message).hidden = hasEntry;
+  }
+}
+
+function showMonth(date) {
+  const year = date.getFullYear();
+  const month = date.getMonth();
+  const firstDay = new Date(year, month, 1);
+  const isJanuary = year === 2027 && month === 0;
+  calendarTitle.textContent = monthFormat.format(date);
+  calendarDays.replaceChildren();
+
+  for (const name of ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz']) {
+    const label = document.createElement('span');
+    label.className = 'weekday';
+    label.textContent = name;
+    calendarDays.append(label);
+  }
+
+  for (let gap = 0; gap < (firstDay.getDay() + 6) % 7; gap++) {
+    calendarDays.append(document.createElement('span'));
+  }
+
+  for (let day = 1; day <= new Date(year, month + 1, 0).getDate(); day++) {
+    const dayDate = new Date(year, month, day);
+    const hasMeal = isJanuary && menus.some(card => Number(card.dataset.day) === day);
+    const hasExam = isJanuary && exams.some(card => Number(card.dataset.day) === day);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.day = String(day);
+    button.setAttribute('aria-label', [dateFormat.format(dayDate), hasMeal && 'öğle menüsü var', hasExam && 'sınav var'].filter(Boolean).join(', '));
+    if (dayDate.toDateString() === today.toDateString()) button.setAttribute('aria-current', 'date');
+    const dots = document.createElement('span');
+    dots.className = 'dots';
+    dots.setAttribute('aria-hidden', 'true');
+    for (const [present, type] of [[hasMeal, 'meal'], [hasExam, 'exam']]) {
+      if (present) {
+        const dot = document.createElement('i');
+        dot.className = 'dot ' + type;
+        dots.append(dot);
+      }
+    }
+    button.append(String(day), dots);
+    button.addEventListener('click', () => selectDate(dayDate));
+    calendarDays.append(button);
+  }
+
+  selectDate(date);
+}
+
+document.querySelector('#today').addEventListener('click', () => showMonth(today));
+document.querySelector('#january').addEventListener('click', () => {
+  showMonth(today.getFullYear() === 2027 && today.getMonth() === 0 ? today : new Date(2027, 0, 1));
+});
+showMonth(today);
+calendar.hidden = false;
+document.body.classList.add('calendar-active');
+</script>
 </body>
 </html>
