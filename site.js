@@ -56,6 +56,12 @@ function renderTopics() {
   }
   const topics = byId("topics");
   topics.replaceChildren();
+  if (active.id === "ders-5") {
+    const guide = element("a", "biology-guide", "Biyoloji yazılı rehberini aç →");
+    guide.href = "./biyoloji.html";
+    guide.target = "_top";
+    topics.append(guide);
+  }
   byId("results").textContent = visible.length
     ? groups.size + " konu · " + visible.length + " kazanım"
     : "Eşleşen kazanım bulunamadı.";

@@ -65,3 +65,12 @@ footer { color: var(--muted); font-size: .83rem; padding: 25px 0 max(22px, env(s
   .stamp { display: none; }
   .wrap { width: calc(100% - 24px); }
 }
+.biology-guide {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 12px;
+  font-weight: 750;
+  color: inherit;
+  text-underline-offset: 4px;
+}

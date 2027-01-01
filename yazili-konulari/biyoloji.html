@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#122a25">
+<title>Genden Proteine · Biyoloji Yazılı Rehberi</title>
+<style>
+:root{color-scheme:light;--paper:#f7f5ed;--ink:#182b25;--muted:#4c6258;--line:#d7ded3;--green:#122a25;--mint:#c5f186;--card:#fffefa;--accent:#22634d}
+*{box-sizing:border-box}html{scroll-padding-top:5rem}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,sans-serif}a{color:inherit}button,textarea{font:inherit}button,summary{cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #a35e1e;outline-offset:4px}h1,h2,h3,h4,p,figure{margin:0}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.04;letter-spacing:-.045em}h2{font-size:clamp(2.35rem,5vw,3.8rem)}h3,h4{line-height:1.3}h4{font-size:1.08rem}p+p{margin-top:.65rem}.wrap{width:min(1120px,100%);margin:auto;padding-inline:max(20px,env(safe-area-inset-left)) max(20px,env(safe-area-inset-right))}.hero{background:var(--green);color:#f9f8ed}.top{padding-block:max(16px,env(safe-area-inset-top)) 14px;border-bottom:1px solid #ffffff2f;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{letter-spacing:.1em;font-size:.77rem;font-weight:760}.top a{padding:8px 0;font-size:.85rem;color:#e7f2e6}.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;padding-block:44px 54px;gap:20px}.eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}.hero .eyebrow{color:var(--mint)}h1{font-size:clamp(3.5rem,8vw,7.2rem);margin:10px 0 16px}.hero p:not(.eyebrow){color:#d6e1d7;max-width:38ch}.hero canvas{width:100%;height:auto;display:block}.hero figure{min-width:0}.hero figcaption{text-align:center;font-size:.75rem;letter-spacing:.12em;color:#b5ccbe}.cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 18px;border-radius:7px;background:var(--mint);color:var(--green);font-weight:750;text-decoration:none;margin-top:22px}
+.nav{position:sticky;top:0;z-index:2;background:#f7f5edf5;border-bottom:1px solid var(--line)}.nav .wrap{display:flex;justify-content:space-between;gap:4px;max-width:650px}.nav a{min-height:48px;display:grid;place-items:center;text-align:center;padding:4px 6px;font-size:.88rem;text-decoration:none;font-weight:750}.nav a:hover{text-decoration:underline}.section{padding-block:36px}.section .eyebrow{margin-bottom:7px}.intro{color:var(--muted);max-width:66ch;margin-top:12px}.distribution{margin-top:20px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.dist{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:106px;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;gap:8px;font-size:.88rem;line-height:1.25}.dist b{font-size:1.3rem;color:var(--accent)}.dist:hover{border-color:var(--accent)}.progress-box{margin-top:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}progress{accent-color:var(--accent);height:.72rem;flex:1;min-width:80px}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-top:12px;overflow:hidden}.lesson>summary{padding:16px 20px;display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;list-style:none}.lesson>summary::-webkit-details-marker{display:none}.lesson>summary:after{content:"+";font-size:1.35rem;color:var(--accent)}.lesson[open]>summary:after{content:"−"}.lesson[open]>summary{border-bottom:1px solid var(--line)}.lesson-title{display:block;font-size:clamp(1.03rem,2vw,1.35rem);font-weight:750;line-height:1.25}.meta{display:block;font-size:.72rem;color:var(--muted);margin-bottom:4px}.pill{white-space:nowrap;background:#e5f3d5;color:#1b4a38;font-size:.78rem;padding:4px 9px;border-radius:100px;font-weight:760}.lesson-body{padding:20px;display:grid;gap:18px}.lesson-body h4{margin-bottom:6px}.lesson-body ul,.lesson-body ol{margin:.45rem 0 0;padding-left:1.3rem}.lesson-body li+li{margin-top:.35rem}.note,.flow{background:#eaf2e4;padding:13px 15px;border-radius:8px}.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:720}.flow span{background:var(--green);color:white;border-radius:5px;padding:3px 9px}.note strong{color:var(--accent)}.worked{border-left:3px solid #9cbb74;padding-left:12px}.sequence{font:700 .95rem/1.6 ui-monospace,monospace;overflow-wrap:anywhere}.done{min-height:44px;display:flex;gap:10px;align-items:center;font-weight:700;width:fit-content;cursor:pointer}.done input,.check input{width:20px;height:20px;accent-color:var(--accent);flex:none}.subgrid,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.subgrid>div,.cards>details{background:#f0f3ea;border-radius:8px;padding:13px}.cards{margin-top:18px}.cards summary,.solution summary{min-height:44px;font-weight:750}.cards summary{display:list-item;padding-block:7px}.cards p,.solution p{padding-bottom:8px}.exam{border-top:1px solid var(--line)}.question{background:var(--card);border:1px solid var(--line);padding:18px;border-radius:10px;margin-top:12px}.question-head{display:flex;gap:10px;align-items:center;margin-bottom:9px}.number{background:var(--green);color:white;display:grid;place-items:center;min-width:32px;height:32px;border-radius:50%;font-weight:750}.question h3{font-size:1rem}.question textarea{display:block;width:100%;min-height:85px;border:1px solid #899b90;border-radius:6px;margin:12px 0 5px;padding:9px;background:#fffefa;color:var(--ink);resize:vertical}.solution{margin-top:5px;color:#234c3d}.solution summary{padding-block:9px}.check{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:650}.foot{background:var(--green);color:#e0eae0;padding-block:22px max(22px,env(safe-area-inset-bottom));font-size:.85rem}.score{margin-top:12px;font-weight:700;color:var(--accent)}
+@media(max-width:760px){.distribution{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-grid{padding-block:34px}.hero figcaption{font-size:.65rem}}
+@media(max-width:540px){.hero-grid{grid-template-columns:1fr;gap:12px;padding-block:25px 22px}.hero figure{width:min(100%,330px);margin-inline:auto}.hero canvas{aspect-ratio:430/190;object-fit:cover}.section{padding-block:27px}.dist{min-height:91px;padding:9px;font-size:.79rem}.dist b{font-size:1.09rem}.lesson>summary{padding:13px 12px;gap:7px}.lesson-body,.question{padding:14px}.subgrid,.cards{grid-template-columns:1fr}}
+@media print{.nav,.cta,.hero figure,.done,.progress-box,.check{display:none}.hero,.foot{background:white;color:black}.hero p:not(.eyebrow){color:black}.hero-grid{display:block;padding:12px 0}.lesson,.question{break-inside:avoid}}
+.test-picker{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.test-picker button,.test-reset{background:var(--card);color:var(--ink);border:1px solid #899b90;border-radius:8px;padding:8px 13px;min-height:44px;font-weight:700}.test-picker button[aria-pressed=true]{background:var(--green);color:white}.test-options{display:grid;gap:7px;margin:13px 0 0}.test-option{display:flex;align-items:center;gap:10px;min-height:46px;text-align:left;background:var(--card);border:1px solid #899b90;border-radius:8px;padding:8px 11px;color:var(--ink);line-height:1.4}.test-option:disabled{cursor:default;opacity:1}.test-option.correct{background:#e5f3d5;border-color:#497641}.test-option.incorrect{background:#f9e3de;border-color:#ae5348}.test-feedback:not(:empty){margin-top:12px;padding:11px 13px;background:#f0f3ea;border-radius:8px}.test-foot{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:12px}.test-foot .score{margin:0}
+.bank-controls{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}.bank-controls label{display:grid;gap:3px;font-weight:700;font-size:.88rem}.bank-controls select{font:1rem system-ui;color:var(--ink);background:var(--card);border:1px solid #899b90;border-radius:7px;min-height:44px;padding:5px 8px;max-width:100%}.bank-card{max-width:680px}.bank-image{display:block;width:min(100%,530px);height:auto;margin:10px 0;background:white;border:1px solid var(--line);border-radius:6px}.bank-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.bank-options button{justify-content:center;padding:7px 2px;font-weight:750}.bank-nav{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:12px}.bank-nav button:disabled{opacity:.5;cursor:default}
+</style>
+<body>
+<header class="hero" id="bas">
+  <div class="wrap">
+    <div class="top"><span class="brand">12. SINIF · FEN LİSESİ BİYOLOJİ</span><a href="index.html">Tüm dersler</a></div>
+    <div class="hero-grid">
+      <div><p class="eyebrow">1. Dönem · 2. Yazılı</p><h1>Genden<br>proteine.</h1><p>MEB kitabına göre 5 kazanım, adım adım konu anlatımı ve 8 soruluk açık uçlu deneme.</p><a class="cta" href="#konular">Çalışmaya başla ↓</a></div>
+      <figure><canvas id="helix" width="860" height="450" role="img" aria-label="Tamamlayıcı baz çiftlerini birleştiren iki sarmal DNA ipliği"></canvas><figcaption>ÇİFT SARMAL · A–T / G–C</figcaption></figure>
+    </div>
+  </div>
+</header>
+<nav class="nav" aria-label="Çalışma bölümleri"><div class="wrap"><a href="#kapsam">Dağılım</a><a href="#konular">Konular</a><a href="#soru-bankasi">Soru bankası</a><a href="#testler">Denemeler</a><a href="#deneme">Açık uçlu</a></div></nav>
+<main class="wrap">
+<section class="section" id="kapsam">
+  <p class="eyebrow">Sınav kapsamı</p><h2>8 soru, 5 kazanım</h2>
+  <p class="intro">Soru dağılımı gönderdiğin sınav tablosundan alınmıştır. Uygulamalar ve protein sentezi birlikte 5 soru eder. Bir kutuya dokunarak konu anlatımına geçebilirsin.</p>
+  <div class="distribution">
+    <a class="dist" href="#dna"><span>DNA’nın eşlenmesi</span><b>1 soru</b></a>
+    <a class="dist" href="#protein"><span>Protein sentezi</span><b>2 soru</b></a>
+    <a class="dist" href="#kavram"><span>Temel kavramlar</span><b>1 soru</b></a>
+    <a class="dist" href="#uygulama"><span>Uygulamalar</span><b>3 soru</b></a>
+    <a class="dist" href="#etki"><span>İnsan hayatına etkiler</span><b>1 soru</b></a>
+  </div>
+  <div class="progress-box"><label id="progress-label" for="progress">0 / 5 kazanım çalışıldı</label><progress id="progress" max="5" value="0"></progress></div>
+</section>
+<section class="section" id="konular">
+<p class="eyebrow">Konu anlatımı</p><h2>Yazılıya çalış</h2>
+<p class="intro">Sayfa numaraları kitabın basılı numaralarıdır. Her kazanımın sonunda çalıştığını işaretleyebilirsin.</p>
+<details class="lesson" id="dna" open>
+<summary><span><span class="meta">12.1.1.4 · MEB s. 28–31</span><span class="lesson-title">DNA’nın kendini eşlemesi</span></span><span class="pill">1 soru</span></summary>
+<div class="lesson-body">
+<div><h4>Yarı korunumlu eşlenme</h4><p>Hücre bölünmeden önce DNA’sını kopyalar. Her eski iplik yeni bir ipliğe kalıp olur. A ile T, G ile C eşleşir. Sonuçta iki çift sarmal oluşur ve her biri bir eski, bir yeni iplik taşır. Ökaryotlarda çekirdek DNA’sı interfazın S evresinde eşlenir.</p></div>
+<div><h4>Orijin, çatal ve enzimler</h4><ol>
+<li>Eşlenme <strong>replikasyon orijininde</strong> başlar. Kitaptaki halkasal bakteri DNA’sı modelinde tek, ökaryotların doğrusal kromozomlarında çok sayıda orijin vardır. Her orijinden iki yöne ilerlenir. Açılmış bölge kabarcık, açılma sınırı çataltır.</li>
+<li><strong>Helikaz</strong> bazlar arasındaki hidrojen bağlarını koparır. Kısa bir <strong>RNA primeri</strong>, DNA polimerazın uzatabileceği bir 3′ uç sağlar.</li>
+<li><strong>DNA polimeraz</strong> kalıba tamamlayıcı DNA nükleotitlerini ekler. Yeni iplik her iki durumda da <strong>5′ → 3′</strong> yönünde uzar. İplikler antiparalel olduğu için biri çatala doğru kesintisiz, diğeri çataldan uzağa kısa <strong>Okazaki parçaları</strong> hâlinde yapılır.</li>
+<li>RNA primerleri uzaklaştırılır ve boşluklar DNA ile doldurulur. <strong>DNA ligaz</strong> komşu parçaları şeker-fosfat omurgasında fosfodiester bağı kurarak birleştirir.</li>
+</ol></div>
+<div class="worked"><h4>Meselson–Stahl deneyini yorumla</h4><p>Ağır azotlu (¹⁵N) DNA taşıyan bakteriler hafif azotlu (¹⁴N) ortama geçtiğinde, başlangıçta tüpün altında ağır bant görülür. <strong>1. nesil</strong> yalnız orta bant (%100 melez). <strong>2. nesil</strong> orta ve üst bant (%50 melez, %50 hafif). <strong>3. nesil</strong> %25 melez ve %75 hafif. İlk nesilde ayrı bir ağır bant bulunmaması korunumlu modeli, ikinci nesilde ayrı bir hafif bant oluşması da dağılımlı modeli eler.</p><p>Bir ağır DNA için n eşlenmede toplam DNA sayısı 2ⁿ’dir. n ≥ 1 iken iki eski ağır iplik iki ayrı melez DNA’da kalır. Dolayısıyla melez sayısı 2, hafif sayısı 2ⁿ − 2’dir. Ortam ve başlangıç DNA’sı değişirse yeni iplikleri ortamın azotuyla eşleştir.</p></div>
+<p class="note"><strong>Sık karışır.</strong> Helikaz hidrojen bağlarını açar. Polimeraz yeni zinciri uzatır, ligaz hazır DNA parçalarının arasını kapatır.</p>
+<label class="done"><input type="checkbox" data-done="dna"> Bu kazanımı çalıştım</label>
+</div></details>
+<details class="lesson" id="protein">
+<summary><span><span class="meta">12.1.2.1 · MEB s. 34–40</span><span class="lesson-title">Genetik şifre ve protein sentezi</span></span><span class="pill">2 soru</span></summary>
+<div class="lesson-body">
+<div class="flow" aria-label="DNA, transkripsiyonla mRNA’ya ve translasyonla polipeptide dönüşen bilgiyi taşır"><span>DNA</span> → Transkripsiyon <span>mRNA</span> → Translasyon <span>Polipeptit</span></div>
+<div><h4>Genetik kod</h4><p>mRNA’da üç nükleotit bir <strong>kodon</strong> oluşturur. Dört bazla 4³ = 64 kodon mümkündür. 61’i amino asit kodlar. <strong>AUG</strong> başlangıç kodonudur ve metiyonini kodlar. <strong>UAA, UAG, UGA</strong> dur kodonlarıdır. Dur kodonuna amino asit taşıyan tRNA gelmez. Bir kodon bir amino asidi gösterir ama bir amino asidin birden fazla kodonu olabilir. Genetik kod birkaç istisna dışında ortaktır.</p></div>
+<div class="subgrid">
+<div><h4>Transkripsiyon · DNA → RNA</h4><p>RNA polimeraz gen bölgesindeki kalıp ipliği 3′ → 5′ okur, RNA’yı 5′ → 3′ sentezler. DNA kalıbındaki A, T, G, C karşısına RNA’da sırasıyla U, A, C, G gelir. Kodlayan DNA ipliğinin (kalıp olmayan iplik) 5′ → 3′ dizisi, T/U farkıyla RNA dizisine karşılık gelir. Ökaryotlarda çekirdekten çıkan olgun mRNA ribozoma ulaşır. Prokaryotlarda çekirdek olmadığından transkripsiyon sitoplazmada gerçekleşir.</p></div>
+<div><h4>RNA’ların iş bölümü</h4><p><strong>mRNA</strong> kodonları taşır. <strong>tRNA</strong> antikodonuyla kodona eşleşip uygun amino asidi getirir. Amino asidin tRNA’ya bağlanmasında ATP kullanılır. <strong>rRNA</strong> ribozomun yapısında yer alır ve büyük alt birimde peptit bağı oluşumuna katkı verir. Translasyon prokaryot ve ökaryotlarda ribozomda gerçekleşir. Ökaryotların mitokondri ve kloroplastlarında da kendi ribozomlarında protein sentezi yapılabilir.</p></div>
+</div>
+<div><h4>Translasyon · Başlama, uzama, sonlanma</h4><ol>
+<li><strong>Başlama.</strong> mRNA küçük ribozom alt birimine bağlanır. AUG ile tamamlayıcı 3′-UAC-5′ antikodonunu taşıyan başlatıcı tRNA P bölgesinde eşleşir. Büyük alt birim katılır.</li>
+<li><strong>Uzama.</strong> Yeni amino asit yüklü tRNA A bölgesine girer. P’deki zincir, peptit bağıyla A’daki amino aside aktarılır. Ribozom bir kodon ilerleyince zinciri taşıyan tRNA P’ye, boş tRNA E’ye geçip ayrılır. A = giriş, P = peptit taşıma, E = çıkış.</li>
+<li><strong>Sonlanma.</strong> Dur kodonu A bölgesine geldiğinde sonlandırma faktörü bağlanır. Polipeptit serbest kalır ve alt birimler ayrılır. Bir mRNA’ya aynı anda birçok ribozom bağlanırsa <strong>polizom</strong> oluşur ve aynı polipeptitten daha çok üretilir.</li>
+</ol></div>
+<div class="worked"><h4>Çözümlü dizi sorusu</h4><p class="sequence">Kalıp DNA: 3′-TAC CGA AAA ATT-5′<br>mRNA: 5′-AUG GCU UUU UAA-3′<br>Antikodonlar: 3′-UAC CGA AAA-5′</p><p>Kodon tablosunu mRNA’ya göre oku. AUG → metiyonin, GCU → alanin, UUU → fenilalanin, UAA → dur. Bu okuma bölgesinde 12 mRNA nükleotidi, dur dahil 4 kodon, zincire amino asit getiren 3 tRNA görevi ve 2 peptit bağı vardır. Bir zincirde n amino asit varsa n−1 peptit bağı oluşur.</p></div>
+<details class="solution"><summary>64 mRNA kodonunun tablosu</summary>
+<div class="subgrid">
+<div><h4>U ile başlayanlar</h4><p><b>Fenilalanin</b> UUU UUC · <b>Lösin</b> UUA UUG · <b>Serin</b> UCU UCC UCA UCG · <b>Tirozin</b> UAU UAC · <b>Sistein</b> UGU UGC · <b>Triptofan</b> UGG · <b>Dur</b> UAA UAG UGA</p></div>
+<div><h4>C ile başlayanlar</h4><p><b>Lösin</b> CUU CUC CUA CUG · <b>Prolin</b> CCU CCC CCA CCG · <b>Histidin</b> CAU CAC · <b>Glutamin</b> CAA CAG · <b>Arjinin</b> CGU CGC CGA CGG</p></div>
+<div><h4>A ile başlayanlar</h4><p><b>İzolösin</b> AUU AUC AUA · <b>Metiyonin</b> AUG · <b>Treonin</b> ACU ACC ACA ACG · <b>Asparajin</b> AAU AAC · <b>Lizin</b> AAA AAG · <b>Serin</b> AGU AGC · <b>Arjinin</b> AGA AGG</p></div>
+<div><h4>G ile başlayanlar</h4><p><b>Valin</b> GUU GUC GUA GUG · <b>Alanin</b> GCU GCC GCA GCG · <b>Aspartik asit</b> GAU GAC · <b>Glutamik asit</b> GAA GAG · <b>Glisin</b> GGU GGC GGA GGG</p></div>
+</div></details>
+<p class="note"><strong>Yorum sorusu.</strong> Bir amino asit dizisinden tek bir mRNA veya DNA dizisi çıkarmak genellikle mümkün değildir. Örneğin GCU ile GCC’nin ikisi de alanini kodlar. Bazı genlerin ürünü ise doğrudan işlevsel RNA’dır.</p>
+<label class="done"><input type="checkbox" data-done="protein"> Bu kazanımı çalıştım</label>
+</div></details>
+<details class="lesson" id="kavram">
+<summary><span><span class="meta">12.1.2.2 · MEB s. 41–43</span><span class="lesson-title">Genetik mühendisliği ve biyoteknoloji</span></span><span class="pill">1 soru</span></summary>
+<div class="lesson-body">
+<div class="subgrid"><div><h4>Genetik mühendisliği</h4><p>Bir canlının DNA’sına doğrudan müdahale ederek bir özelliği değiştirmeye çalışır. Gen aktarımı ve hedefli gen düzenleme örnektir. <strong>Genomik</strong> ise genomun bütünüyle, genler arası ilişkiler ve çevreyle etkileşimle ilgilenir.</p></div><div><h4>Biyoteknoloji</h4><p>Canlıları, hücreleri veya biyolojik bileşenleri kullanarak yararlı ürün veya süreç geliştirir. Geleneksel örnekler ekmek, peynir ve turşudur. Modern örnekler arasında rekombinant insülin ve biyosensör üretimi vardır.</p></div></div>
+<div><h4>Kitaptaki diğer yöntemler</h4><p><strong>Melezleme</strong>, istenen özellikleri bir araya getirmek için farklı genotipte bireylerin çaprazlanmasıdır. <strong>Yapay döllenmede</strong> sperm ve yumurta laboratuvarda birleştirilir. <strong>Poliploidi</strong> ikiden fazla tam kromozom takımı bulunmasıdır. Ekmeklik buğday 6n örneğidir. Bazı bitkilerde poliploidi daha iri meyve gibi özellikler sağlayabilir.</p></div>
+<p class="note"><strong>İnsülin örneği.</strong> İnsülin genini taşıyan rekombinant hücre geliştirmek genetik mühendisliğidir. Bu hücrelerden elde edilen insülini saflaştırıp ölçekli üretmek biyoteknolojidir. Fermantasyonla peynir üretimi DNA’ya doğrudan müdahale gerektirmeyen biyoteknoloji örneğidir.</p>
+<label class="done"><input type="checkbox" data-done="kavram"> Bu kazanımı çalıştım</label>
+</div></details>
+<details class="lesson" id="uygulama">
+<summary><span><span class="meta">12.1.2.3 · MEB s. 43–50, 56</span><span class="lesson-title">Genetik mühendisliği ve biyoteknoloji uygulamaları</span></span><span class="pill">3 soru</span></summary>
+<div class="lesson-body">
+<div class="subgrid">
+<div><h4>Gen teknolojileri ve GDO</h4><p>Gen aktarımı veya gen düzenleme ile özellik değiştirilebilir. Genetik yapısı bu tekniklerle değiştirilmiş canlı GDO olarak adlandırılır. Başka bir kaynaktan gen taşıyan GDO, transgenik canlıdır. Örnek olarak beta karoten içeriği yükseltilen altın pirinç verilebilir. CRISPR, hedefli gen düzenleme yaklaşımıdır.</p></div>
+<div><h4>PCR · Çoğaltır</h4><p>Seçilen DNA bölgesinin hücre dışında çok sayıda kopyasını üretir. Denatürasyonda iplikler ayrılır, bağlanmada primerler hedefi sınırlar, uzamada ısıya dayanıklı DNA polimeraz yeni ipliği oluşturur. Bu döngüler tekrar eder. Taq polimeraz örnektir. Az miktardaki DNA’yı analiz için çoğaltma, genetik tanı ve adli incelemede kullanılır.</p></div>
+<div><h4>Jel elektroforezi · Ayırır</h4><p>DNA’nın fosfat grupları negatif yüklüdür. Bu yüzden DNA pozitif kutba yönelir. Aynı koşullarda kısa parçalar jel gözeneklerinden daha kolay geçer ve daha uzağa gider. Parça boyları bant konumlarından karşılaştırılır. Agaroz jel nükleik asitleri ayırmada yaygındır.</p></div>
+<div><h4>DNA parmak izi · Karşılaştırır</h4><p>Kişiler arasında değişken DNA bölgelerinden bir profil elde edilir. PCR ile hedef bölgeler çoğaltılabilir, elektroforezle ayrılan parçaların bantları karşılaştırılabilir. Adli analiz, akrabalık incelemesi ve türlerin korunmasında kullanılabilir. Bant benzerliği genetik eşleşme lehine kanıttır ve sonucu yorumlarken diğer kanıtlar da değerlendirilir.</p></div>
+<div><h4>Gen klonlama · Bir geni çoğaltır</h4><p>Bir DNA parçası taşıyıcı DNA ile birleştirilerek rekombinant DNA elde edilir. Plazmit, taşıyıcıya örnektir. Kavramları eşleştir: restriksiyon enzimi DNA’yı keser, ligaz DNA parçalarını bağlar, vektör DNA’yı taşır, konak hücre DNA’nın çoğaltılmasını sağlar. Uygun koşullarda genin ürünü de üretilebilir. Örnek ürün insülindir.</p></div>
+<div><h4>Kök hücre · Yenilenir ve farklılaşır</h4><p>Kök hücreler kendini yenileyebilir ve uygun sinyallerle başka hücre tiplerine farklılaşabilir. <strong>Erişkin</strong> kök hücreler dokularda, <strong>kordon kanı</strong> kök hücreleri göbek kordonu kanında bulunur. <strong>Embriyonik</strong> kök hücreler blastosist kökenlidir ve daha geniş farklılaşma potansiyeline sahiptir. Kan kök hücresi nakli bazı kan hastalıklarında kullanılır.</p></div>
+<div><h4>Model organizma ve genom projeleri</h4><p>Fare, sirke sineği ve maya gibi model canlılar gen işlevlerini ve hastalık süreçlerini incelemeye yardımcı olur. Gen benzerliği, kısa nesil süresi ve yüksek yavru sayısı seçimi kolaylaştırabilir. İnsan Genom Projesi, insan DNA dizisinin belirlenmesine ve türler arası karşılaştırmalara katkı sağlamıştır.</p></div>
+<div><h4>Sentetik biyoloji ve canlı klonlama</h4><p><strong>Sentetik biyoloji</strong> mühendislik ilkeleriyle yeni biyolojik bileşen veya işlev tasarlar. Glikoz biyosensörü kitaptaki örnektir. <strong>Canlı klonlamada</strong> Dolly’nin çekirdek DNA’sı vücut hücresini veren koyundan, mitokondri DNA’sı esas olarak yumurta vericisinden gelmiştir. Taşıyıcı anne embriyonun geliştiği ortamı sağlar. Dolly örneği bütün canlı klonlamasıdır.</p></div>
+</div>
+<p class="note"><strong>Yazılıda yöntemi amaçla eşleştir.</strong> Az DNA → PCR. Boya göre ayırma → jel. Kimlik karşılaştırma → DNA profili. Bir genin konakta çoğaltılması → gen klonlama. Yeni hücre tiplerine farklılaşma → kök hücre.</p>
+<label class="done"><input type="checkbox" data-done="uygulama"> Bu kazanımı çalıştım</label>
+</div></details>
+<details class="lesson" id="etki">
+<summary><span><span class="meta">12.1.2.4 · MEB s. 51–58</span><span class="lesson-title">Uygulamaların insan hayatına etkisi</span></span><span class="pill">1 soru</span></summary>
+<div class="lesson-body">
+<div><h4>Uygulama ve yarar örnekleri</h4><ul>
+<li><strong>Sağlık.</strong> Aşılar bağışıklık yanıtını hazırlar. Antibiyotikler bakteriyel enfeksiyonlarda kullanılır. Rekombinant insülin ve interferonlar biyoteknolojik ürün örnekleridir. Gen terapisi gen işlevini düzeltmeyi veya telafi etmeyi hedefler. Hedefe yönelik kanser tedavileri ve yapay doku/organ çalışmaları tedavi seçeneklerini genişletmeyi amaçlar.</li>
+<li><strong>Tarım ve hayvancılık.</strong> Islah, biyolojik gübre ve bazı genetik değişiklikler verim, dayanıklılık veya besin değerine katkı sağlayabilir. Altın pirinçte yükseltilen beta karoten, A vitamininin öncülüdür.</li>
+<li><strong>Endüstri.</strong> Enzimli deterjan, B2 vitamini, tekstil ve biyolojik temelli kimyasallar örnektir. Biyolojik süreçler bazı üretimlerde enerji tüketimini ve istenmeyen yan ürünleri azaltabilir.</li>
+<li><strong>Çevre.</strong> Biyoremediasyon canlılardan yararlanarak kirleticileri azaltır. Atık su arıtımı, organik atıktan biyogaz, biyosensör ve biyoplastik çevresel örneklerdir. Biyoplastiğin parçalanması kullanılan malzemeye ve ortam koşullarına bağlıdır.</li>
+</ul></div>
+<div><h4>Risk, etik ve denetim</h4><p>GDO’ların etkisi ürüne ve ortama göre değerlendirilir. Gen akışı, hedef dışı canlılara etki, alerjenlik ve biyoçeşitlilik olası değerlendirme başlıklarıdır. <strong>Biyogüvenlik</strong>, riskleri azaltan test, denetim ve izlemle ilgilenir. <strong>Biyoetik</strong>, bilgilendirilmiş onam, genetik mahremiyet, adil erişim, ayrımcılık ve gelecek kuşaklara etkileri tartışır. Somatik hücrede yapılan değişiklik genellikle nesle aktarılmaz. Üreme hücrelerinde veya bunların öncüllerinde yapılan değişiklik kalıtsal olabileceğinden ayrı etik değerlendirme gerektirir.</p><p><strong>Genetik danışmanlık</strong>, aileye kalıtsal risk, test seçenekleri ve sonuçları hakkında bilgi sağlar. Toplumun sağlık, gıda ve çevre ihtiyaçları araştırma önceliklerini ve kaynak dağılımını etkiler. Maliyet ve erişim de teknolojinin insanlara ulaşmasını belirler.</p></div>
+<div class="worked"><h4>Değerlendirme sorusuna örnek cevap</h4><p>Bir zararlıya dayanıklı bitki, üründeki kaybı ve o zararlıya karşı ilaç kullanımını azaltabilir. Genin yabani akrabalara geçmesi ise çevresel risk oluşturabilir. Bu nedenle ürün, kullanılacağı bölgenin koşullarında değerlendirilir ve kullanıma geçildikten sonra etkileri izlenebilir.</p></div>
+<label class="done"><input type="checkbox" data-done="etki"> Bu kazanımı çalıştım</label>
+</div></details>
+</section>
+<section class="section" id="tekrar">
+<p class="eyebrow">Hızlı tekrar</p><h2>Kendine sor</h2><p class="intro">Yanıtı kendi cümlelerinle söyle, sonra kartı aç.</p>
+<div class="cards">
+<details><summary>İki yeni DNA’nın her birinde hangi iplikler bulunur?</summary><p>Bir ana DNA ipliği ve bir yeni sentezlenen tamamlayıcı iplik.</p></details>
+<details><summary>Okazaki parçaları neden oluşur?</summary><p>DNA iplikleri antiparaleldir. Her yeni iplik 5′ → 3′ uzadığından biri çatalın ilerleme yönüne göre kesintili sentezlenir.</p></details>
+<details><summary>Kodon ve antikodon nerede bulunur?</summary><p>Kodon mRNA’da, tamamlayıcı antikodon tRNA’da bulunur. Kodon tablosu mRNA dizisiyle okunur.</p></details>
+<details><summary>Dur kodonu ribozomda nasıl tanınır?</summary><p>Dur kodonunda amino asit taşıyan tRNA yerine sonlandırma faktörü görev alır.</p></details>
+<details><summary>PCR, jel ve DNA parmak izi arasındaki ilişki nedir?</summary><p>PCR hedef parçaları çoğaltır, jel onları uzunluklarına göre ayırır, parmak izi analizinde elde edilen profiller karşılaştırılır.</p></details>
+<details><summary>Biyoetik ve biyogüvenliğe birer örnek ver.</summary><p>Genetik test sonucunun gizliliği biyoetiktir. Bir GDO’nun gen akışı riskinin saha izlemiyle değerlendirilmesi biyogüvenliktir.</p></details>
+</div>
+</section>
+<section class="section exam" id="soru-bankasi">
+<p class="eyebrow">Biyotik · Dr. Biyoloji · Palme</p><h2>PDF soru bankası</h2>
+<p class="intro">Bir konu seç, soruyu oku ve A–E düğmelerinden birine dokun. Yanlış cevapta kitabın cevap anahtarındaki doğru şık gösterilir. DNA ve RNA ile ilgili temel nükleik asit soruları da DNA eşleme başlığında yer alır.</p>
+<div class="test-picker" id="bank-topics" role="group" aria-label="Konu seç"></div>
+<div class="bank-controls">
+  <label>Kaynak<select id="bank-source"><option value="all">Tüm kaynaklar</option><option value="0">Biyotik</option><option value="1">Dr. Biyoloji</option><option value="2">Palme</option></select></label>
+  <label>Durum<select id="bank-filter"><option value="all">Tüm sorular</option><option value="blank">Boş sorular</option><option value="wrong">Yanlışlarım</option></select></label>
+</div>
+<p id="bank-score" class="score" role="status"></p>
+<div class="question bank-card" id="bank-card" hidden>
+  <h3 id="bank-title" tabindex="-1"></h3>
+  <img id="bank-image" class="bank-image" alt="">
+  <div class="bank-options" id="bank-options" role="group" aria-label="Cevap seçenekleri"></div>
+  <p class="test-feedback" id="bank-feedback" role="status" tabindex="-1"></p>
+  <div class="bank-nav"><button class="test-reset" id="bank-prev" type="button">← Önceki</button><span id="bank-position"></span><button class="test-reset" id="bank-next" type="button">Sonraki →</button></div>
+</div>
+<p class="intro">Dr. Biyoloji PDF’sinde Test 1’in 1–6. sorularının metni bulunmuyor. Bu soruların numaraları yalnızca cevap anahtarında yer alıyor.</p>
+<noscript>Soruları çözmek için JavaScript’i etkinleştir.</noscript>
+</section>
+<section class="section exam" id="testler">
+<p class="eyebrow">Çoktan seçmeli prova</p><h2>Yazılı testleri</h2>
+<p class="intro"><a href="#soru-bankasi">Üç PDF’den alınan soruları konuya göre çöz ↑</a></p>
+<p class="intro">Her test görseldeki dağılıma uygun 8 soru içerir. Bir seçeneğe dokunduğunda cevabın kontrol edilir. Yanlış cevabında doğru seçenek işaretlenir ve gerekçesi gösterilir.</p>
+<div class="test-picker" id="test-picker" role="group" aria-label="Deneme seç"></div>
+<div class="test-foot"><p class="score" id="test-score" role="status"></p><button class="test-reset" id="test-reset" type="button">Yeniden çöz</button></div>
+<div id="test-questions"></div>
+<p class="intro">Sorular Biyotik (s. 144, 147, 150), Dr. Biyoloji (s. 161, 165, 168, 171) ve Palme (s. 230, 236, 239, 242) örneklerinden hareketle yazıldı.</p>
+<noscript>Testleri çözmek için JavaScript’i etkinleştir.</noscript>
+</section>
+<section class="section exam" id="deneme">
+<p class="eyebrow">Açık uçlu prova</p><h2>8 soruluk deneme</h2><p class="intro">Yanıtlarını yaz, ardından örnek cevapları aç ve karşılaştır. Tam yanıtladığın soruları işaretle. Metinler ve işaretler tarayıcı izin verdiğinde bu cihazda saklanır.</p>
+<p class="score" id="score" aria-live="polite">0 / 8 soru tam yanıtlandı</p>
+<div id="questions"></div>
+<noscript>Deneme sorularını görüntülemek için JavaScript’i etkinleştir.</noscript>
+</section>
+</main>
+<footer class="foot"><div class="wrap">Kaynak: MEB 12. Sınıf Fen Lisesi Biyoloji, 1. Ünite, s. 28–58. Genetik kod tablosu s. 35, ek ünite soruları s. 60 ve devamında. <a href="#bas">Başa dön ↑</a></div></footer>
+<script>
+const exam = [
+  ['DNA eşlenmesi', 'Bir ağır DNA hafif azotlu ortamda art arda üç kez eşleniyor. Üçüncü eşlenme sonunda DNA sayısını, tiplerini ve bantların yerlerini açıklayın. Kesintili iplikte ligazın görevini yazın.', '8 DNA oluşur. 2 melez DNA (%25) orta bantta, 6 hafif DNA (%75) üst banttadır. Ağır DNA kalmaz, çünkü her eski ¹⁵N ipliği ilk eşlenmeden beri ayrı bir DNA’dadır ve yeni iplikler ¹⁴N içerir. Ligaz Okazaki parçalarının arasındaki fosfodiester bağlarını kurar.'],
+  ['Protein sentezi · Dizi', 'Kalıp DNA dizisi 3′-TAC GGA CTT ACT-5′. mRNA’yı ve tRNA antikodonlarını yönleriyle yazın. AUG metiyonin, CCU prolin, GAA glutamat kodlar. Polipeptidi, peptit bağı sayısını ve dur kodonunu bulun.', 'mRNA 5′-AUG CCU GAA UGA-3′. Antikodonlar 3′-UAC-5′, 3′-GGA-5′ ve 3′-CUU-5′. Polipeptit metiyonin–prolin–glutamat, peptit bağı sayısı 2. UGA dur kodonudur ve bir amino asit ya da tRNA antikodonu karşılığı yoktur.'],
+  ['Protein sentezi · Mekanizma', 'Ökaryot bir hücrede transkripsiyon ve translasyonun kalıbını, ürününü ve yerini karşılaştırın. Ribozomun A, P ve E bölgelerinin görevini ve sonlanmayı açıklayın.', 'Çekirdekte DNA kalıbından RNA polimerazla mRNA üretilir. Ribozomda mRNA kalıbından polipeptit üretilir. A bölgesine amino asitli tRNA gelir, P’de büyüyen zinciri taşıyan tRNA bulunur, boş tRNA E’den ayrılır. A bölgesine dur kodonu gelince sonlandırma faktörü bağlanır ve polipeptit serbest kalır.'],
+  ['Temel kavramlar', 'İnsülin genini taşıyan hücrenin geliştirilmesini, bu hücrelerle insülinin ölçekli üretimini ve mayayla ekmek yapımını genetik mühendisliği ve biyoteknoloji açısından sınıflandırın.', 'İlk adım doğrudan DNA müdahalesi olduğu için genetik mühendisliğidir. Ölçekli insülin üretimi modern biyoteknolojidir. Ekmek fermantasyonu geleneksel biyoteknolojidir. Böylece biyoteknoloji hem genetik mühendisliğinden yararlanabilir hem de doğrudan DNA müdahalesi gerektirmeyen süreçleri kapsar.'],
+  ['Uygulamalar · DNA profili', 'Bir adli örnekte hedef DNA az miktarda bulunuyor. Önce hangi yöntem ve neden kullanılır? Bantlar hangi yöntemle ayrılır, kısa parçalar nereye gider ve karşılaştırma nasıl yorumlanır?', 'PCR hedef DNA’yı çoğaltır. Jel elektroforezi negatif yüklü DNA parçalarını pozitif kutba doğru yürütür. Aynı koşullarda kısa parçalar daha uzağa gider. Bantların konumları karşılaştırılır. Bir eşleşme DNA profili benzerliğini destekler ve diğer kanıtlarla birlikte değerlendirilir.'],
+  ['Uygulamalar · Klonlama', 'Gen klonlama ile Dolly örneğinde canlı klonlamasının ürününü karşılaştırın. Gen klonlamada vektörün görevini ve Dolly’nin çekirdek ile mitokondri DNA’sının kaynaklarını açıklayın.', 'Gen klonlama seçilen DNA parçasının kopyalarını, canlı klonlama ise bir bireyi oluşturur. Vektör klonlanacak DNA parçasını konağa taşır. Dolly’nin çekirdek DNA’sı vücut hücresinin çekirdek vericisinden, mitokondri DNA’sı esas olarak yumurta vericisinden gelir.'],
+  ['Uygulamalar · Kök hücre', 'Kök hücrenin iki temel özelliğini yazın. Kitaptaki üç kök hücre kaynağını sayın. Bir tedavi örneğinde hangi özellikten yararlanıldığını açıklayın.', 'Kök hücre kendini yenileyebilir ve farklı hücre tiplerine dönüşebilir. Erişkin dokular, kordon kanı ve embriyonik blastosist kitaptaki kaynaklardır. Bazı kan hastalıklarında nakledilen kan kök hücrelerinin kendini yenilemesi ve kan hücrelerine farklılaşması kan yapımını yeniden destekler.'],
+  ['İnsan hayatına etkiler', 'Bir tarımsal biyoteknoloji uygulaması seçin. Bir yarar ve bir olası riski gerekçesiyle açıklayın. Bir biyogüvenlik önlemi ve değerlendirmeye alınacak bir etik konuyu yazın.', 'Örneğin zararlıya dayanıklı bitki ürün kaybını azaltabilir. Aktarılan özelliğin yabani akrabalara yayılması çevresel risk doğurabilir. Yerel koşullara uygun risk değerlendirmesi ve ekim sonrası izleme biyogüvenlik önlemleridir. Üreticilerin teknolojiye adil erişimi veya tüketicinin bilgilendirilmesi etik açıdan tartışılabilir.']
+];
+
+function read(key) {
+  try { return localStorage.getItem('biyoloji-yazili-' + key) || ''; } catch { return ''; }
+}
+function save(key, value) {
+  try { localStorage.setItem('biyoloji-yazili-' + key, value); } catch {}
+}
+const progress = document.querySelector('#progress');
+const progressLabel = document.querySelector('#progress-label');
+const studied = [...document.querySelectorAll('[data-done]')];
+function updateProgress() {
+  progress.value = studied.filter(item => item.checked).length;
+  progressLabel.textContent = progress.value + ' / 5 kazanım çalışıldı';
+}
+for (const item of studied) {
+  item.checked = read(item.dataset.done) === 'true';
+  item.addEventListener('change', () => {
+    save(item.dataset.done, item.checked);
+    updateProgress();
+  });
+}
+updateProgress();
+function openLesson() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('.lesson')) {
+    target.open = true;
+    target.scrollIntoView({block:'start'});
+  }
+}
+window.addEventListener('hashchange', openLesson);
+for (const link of document.querySelectorAll('.dist')) {
+  link.addEventListener('click', () => { document.querySelector(link.hash).open = true; });
+}
+openLesson();
+
+const questions = document.querySelector('#questions');
+const score = document.querySelector('#score');
+function updateScore() {
+  score.textContent = questions.querySelectorAll('.check input:checked').length + ' / 8 soru tam yanıtlandı';
+}
+exam.forEach(([topic, prompt, answer], index) => {
+  const number = index + 1;
+  const article = document.createElement('article');
+  article.className = 'question';
+  article.innerHTML = '<div class="question-head"><span class="number"></span><h3></h3></div><label><span class="prompt"></span><textarea placeholder="Yanıtını yaz"></textarea></label><details class="solution"><summary>Örnek cevabı göster</summary><p></p><label class="check"><input type="checkbox"> Tam yanıtladım</label></details>';
+  article.querySelector('.number').textContent = number;
+  article.querySelector('h3').textContent = topic;
+  article.querySelector('.prompt').textContent = prompt;
+  article.querySelector('.solution p').textContent = answer;
+  const field = article.querySelector('textarea');
+  field.value = read('answer-' + number);
+  field.addEventListener('input', () => save('answer-' + number, field.value));
+  const mark = article.querySelector('input');
+  mark.checked = read('mark-' + number) === 'true';
+  mark.addEventListener('change', () => {
+    save('mark-' + number, mark.checked);
+    updateScore();
+  });
+  questions.append(article);
+});
+updateScore();
+
+const testTopics = ['DNA eşlenmesi','Protein sentezi','Protein sentezi','Temel kavramlar','Uygulamalar','Uygulamalar','Uygulamalar','İnsan hayatına etkiler'];
+const tests = [
+  ['Temel bilgiler', [
+    ['DNA eşlenirken kısa DNA parçaları üretiliyor ancak tek bir zincir hâlinde birleşemiyor. Hangi enzimin işlevi aksıyor?', ['Helikaz','RNA polimeraz','DNA ligaz','DNA polimeraz','Peptidaz'], 2, 'DNA ligaz, Okazaki parçalarının arasındaki fosfodiester bağlarını tamamlar.'],
+    ['Ökaryot hücrede çekirdekte gerçekleşen ve mRNA üreten olay hangisidir?', ['Translasyon','Transkripsiyon','Replikasyon','Polizom oluşumu','Peptit bağı kurulması'], 1, 'RNA polimeraz, DNA’daki bilgiyi mRNA’ya yazar.'],
+    ['Aynı mRNA üzerinde birden çok ribozom çalışıyor. Bu durumun doğrudan sonucu nedir?', ['DNA kopya sayısı artar.','İkinci bir mRNA türü üretilir.','Her ribozom farklı bir gen okur.','Aynı polipeptitten eş zamanlı olarak birden fazla kopya üretilir.','Peptit bağlarının yerini fosfodiester bağları alır.'], 3, 'Polizomdaki ribozomlar aynı mRNA’nın aynı okuma bölgesini çevirir.'],
+    ['Bir işletme yoğurt üretiminde bakterilerden yararlanıyor. Bu işlem hangi gruba girer?', ['Geleneksel biyoteknoloji','Gen düzenleme','Gen klonlama','Gen terapisi','Rekombinant DNA üretimi'], 0, 'Mikroorganizmaların fermantasyonundan ürün elde etmek geleneksel biyoteknolojidir.'],
+    ['Jel elektroforezinde eşit koşullarda iki DNA parçasından kısa olanı nasıl hareket eder?', ['Negatif kutba daha uzağa gider.','Başlangıç noktasında kalır.','Pozitif kutba daha az ilerler.','Negatif kutba daha az ilerler.','Pozitif kutba daha uzağa gider.'], 4, 'DNA negatif yüklüdür ve pozitif kutba gider. Kısa parçalar jel gözeneklerinden daha kolay geçer.'],
+    ['Bir örnekte seçilmiş DNA bölgesi analiz için yetersiz miktardadır. Hangi yöntem doğrudan kopya sayısını artırır?', ['Jel elektroforezi','PCR','Bant profillerini karşılaştırma','Biyoremediasyon','Genetik danışmanlık'], 1, 'PCR, seçili DNA bölgesinin çok sayıda kopyasını üretir.'],
+    ['Hangi özellik kök hücreleri doku yenilenmesi açısından değerli kılar?', ['Yalnızca olgun doku hücrelerinden oluşmaları','Protein sentezleyememeleri','Sadece tek bir defa bölünmeleri','Kendini yenileyebilme ve farklılaşabilmeleri','Çekirdek taşımamaları'], 3, 'Kök hücreler hem kendi havuzlarını sürdürebilir hem uygun koşullarda özelleşebilir.'],
+    ['Bir kurum genetik test sonuçlarının kişinin izni olmadan başkalarına verilmesini tartışıyor. Hangi konu doğrudan gündemdedir?', ['DNA eşlenmesi','Endüstriyel verim','Genetik mahremiyet','Poliploidi','Jel süresi'], 2, 'Genetik bilginin paylaşımı, biyoetiğin mahremiyet ve onam başlıklarıyla ilgilidir.']
+  ]],
+  ['Hesaplama ve yorum', [
+    ['Bir çift iplikli ¹⁵N-DNA, yalnız ¹⁴N bulunan ortamda dört kez eşleniyor. Son durumda melez ve hafif DNA sayıları sırasıyla kaçtır?', ['8 ve 8','4 ve 12','1 ve 15','2 ve 14','0 ve 16'], 3, 'Toplam 2⁴ = 16 DNA vardır. İki eski ağır iplik, ayrı melez moleküllerde kalır.'],
+    ['3′-TAC CCG TTT ACT-5′ kalıp zincirinden yazılan mRNA hangisidir?', ['5′-AUG GGC AAA UGA-3′','5′-UAC CCG UUU ACU-3′','5′-AUG CCG AAA UGA-3′','5′-ATG GGC AAA TGA-3′','5′-UGA AAA GGC AUG-3′'], 0, 'Kalıp iplik 3′ → 5′ okunur. RNA bazları kalıbın tamamlayıcısıdır ve timin yerine urasil kullanılır.'],
+    ['Başlangıç ve dur kodonları arasında 11 kodon bulunuyor. İlk dur kodonuna kadar yapılan polipeptitte kaç amino asit ve kaç peptit bağı bulunur?', ['11 ve 10','11 ve 11','12 ve 12','13 ve 12','12 ve 11'], 4, 'Başlangıç metiyonin kodlar. 11 ara kodonla birlikte 12 amino asit ve 11 peptit bağı oluşur.'],
+    ['Bir genin üretici hücreye aktarılması ve hücrelerden ürünün endüstriyel ölçekte elde edilmesi sırasıyla hangi süreçlere örnektir?', ['Melezleme ve fermantasyon','Genetik mühendisliği ve biyoteknolojik üretim','Poliploidi ve gen klonlama','Fermantasyon ve genom dizileme','Yapay döllenme ve gen terapisi'], 1, 'İlk aşama DNA’yı değiştirir. İkinci aşama yararlı ürünü ölçekli üretir.'],
+    ['Bir DNA parmak izi incelemesinde önce düşük miktardaki hedef DNA çoğaltılıyor. Ardından farklı boydaki parçalar ayrılıyor. İşlem sırası hangisidir?', ['PCR → jel elektroforezi','Jel elektroforezi → gen terapisi','Genom dizileme → poliploidi','Jel elektroforezi → biyoremediasyon','Klonlama → yapay döllenme'], 0, 'PCR kopya sayısını artırır. Elektroforez parçaları ayırarak bantların karşılaştırılmasını sağlar.'],
+    ['Gen klonlamasında istenen DNA parçasını konağa taşıyan yapının genel adı nedir?', ['Kodon','Antikodon','Biyosensör','Kromatit','Vektör'], 4, 'Vektör bir DNA taşıyıcısıdır. Plazmit, kitapta verilen vektör örneklerindendir.'],
+    ['Klonlamada K çekirdek vericisi, L çekirdeği çıkarılmış yumurtanın vericisi ve M taşıyıcı annedir. Klonun çekirdek ve mitokondri DNA’sının başlıca kaynakları sırasıyla hangileridir?', ['L ve K','M ve L','K ve L','K ve M','L ve M'], 2, 'Çekirdek DNA’sı K’dan, mitokondriler ağırlıklı olarak yumurtanın sitoplazmasını sağlayan L’den gelir.'],
+    ['Bir bölgede bitkideki yeni bir özelliğin yabani akrabalara yayılma ihtimali araştırılıyor. Hangi çalışma bu riski doğrudan değerlendirir?', ['Hasat araçlarının maliyetini hesaplamak','Çevredeki yabani akrabalarda gen akışını izlemek','Ürünün ambalajını karşılaştırmak','Ribozom sayısını saymak','DNA’nın toplam fosfatını ölçmek'], 1, 'Yabani akrabaların izlenmesi, gen akışı riskinin biyogüvenlik açısından değerlendirilmesini sağlar.']
+  ]],
+  ['Karma prova', [
+    ['Yeni DNA’nın her iki iplikte de 5′ → 3′ uzamasına rağmen bir iplik neden parçalı üretilir?', ['DNA’nın iki ipliği aynı yöndedir.','Yeni DNA, mRNA’dan çevrilir.','Kalıp iplikler antiparaleldir ve çatal tek yöne doğru açılır.','Kesintili iplikte baz eşleşmesi gerçekleşmez.','DNA ligaz tüm kalıp ipliği parçalar.'], 2, 'Her replikasyon çatalında iki kalıp ipliğin yönü zıttır. DNA polimeraz her iki yeni ipliği yalnızca 5′ → 3′ uzatır.'],
+    ['mRNA üzerindeki bir amino asit kodonu, başlangıçtan sonraki üçüncü konumda UAG’ye dönüşüyor. Beklenen sonuç hangisidir?', ['Daha kısa bir polipeptit oluşması','Protein sentezinin daha geç durması','Kalıp DNA’nın iki katına çıkması','Aynı polipeptidin daha fazla ribozomda üretilmesi','UAG’ye karşılık yeni bir amino asidin eklenmesi'], 0, 'UAG dur kodonudur. Normal dur noktasından önce gelirse zincir uzaması erken sona erer.'],
+    ['Ribozomda peptit bağı kurulduktan sonra bir kodon ilerleniyor. Amino asidini bırakmış tRNA’nın sonraki konumu hangisidir?', ['A bölgesi','P bölgesi','mRNA bağlanma bölgesi','E bölgesi','Çekirdek poru'], 3, 'Peptit aktarımından sonra A’daki zincirli tRNA P’ye, P’deki boş tRNA E’ye kayar.'],
+    ['Bir bitkinin somatik hücrelerinde dört tam kromozom takımı saptanıyor. Bu durum hangi kavramla tanımlanır?', ['Genomik','Transkripsiyon','Melezleme','Transgenik olma','Poliploidi'], 4, 'İkiden fazla tam kromozom takımına sahip olma poliploididir.'],
+    ['Bir çalışmada fare seçiliyor çünkü incelenen insan geninin farede benzer işlevli bir karşılığı var. Fare bu örnekte hangi amaçla kullanılır?', ['DNA ligaz olarak','Model organizma olarak','Vektör olarak','Biyoplastik ham maddesi olarak','DNA primeri olarak'], 1, 'Model organizma, ortak biyolojik özellikler sayesinde bir mekanizmanın başka canlılar için de incelenmesine yardım eder.'],
+    ['Rekombinant DNA kavramını hangi örnek doğru açıklar?', ['Aynı mRNA’nın iki ribozoma bağlanması','Fermantasyonda laktik asit oluşması','Farklı kaynaktan gelen bir gen parçasının taşıyıcı DNA ile birleştirilmesi','Kısa DNA parçalarının jelde ileri gitmesi','Bir embriyonun taşıyıcı annede gelişmesi'], 2, 'Rekombinant DNA, farklı kaynaklardan alınan DNA parçalarının bir araya getirilmesiyle oluşur.'],
+    ['Altın pirinçte besin değeriyle ilişkili olarak içeriği artırılan madde hangisidir?', ['Beta karoten','İnsülin','Sükroz','Klorofil','Hemoglobin'], 0, 'Beta karoten, A vitamini öncülüdür ve altın pirincin sarımsı rengini de açıklar.'],
+    ['Atık sudaki bazı organik kirleticilerin azaltılması için canlılardan yararlanılan bir sistem hangi uygulamaya örnektir?', ['Genetik danışmanlık','Canlı klonlama','Biyoremediasyon','Protein translasyonu','Jel elektroforezi'], 2, 'Biyoremediasyon, canlıların biyolojik faaliyetlerinden yararlanarak kirleticileri azaltmayı amaçlar.']
+  ]]
+];
+
+const testPicker = document.querySelector('#test-picker');
+const testQuestions = document.querySelector('#test-questions');
+const testScore = document.querySelector('#test-score');
+const testReset = document.querySelector('#test-reset');
+let activeTest = 0;
+const attempts = tests.map((_, index) => {
+  try { return JSON.parse(read('test-v1-' + index)) || {}; } catch { return {}; }
+});
+function updateTestScore() {
+  const entries = Object.entries(attempts[activeTest]);
+  const correct = entries.filter(([index, choice]) => tests[activeTest][1][index][2] === choice).length;
+  testScore.textContent = correct + ' doğru · ' + (entries.length - correct) + ' yanlış · ' + (8 - entries.length) + ' boş';
+  testReset.disabled = entries.length === 0;
+}
+function renderTest() {
+  [...testPicker.children].forEach((button, index) => button.setAttribute('aria-pressed', String(index === activeTest)));
+  testQuestions.replaceChildren();
+  const attempt = attempts[activeTest];
+  tests[activeTest][1].forEach(([prompt, options, correct, explanation], index) => {
+    const question = document.createElement('article');
+    question.className = 'question';
+    question.innerHTML = '<div class="question-head"><span class="number"></span><h3></h3></div><p class="test-prompt"></p><div class="test-options" role="group"></div><p class="test-feedback" role="status" tabindex="-1"></p>';
+    question.querySelector('.number').textContent = index + 1;
+    question.querySelector('h3').textContent = testTopics[index];
+    const promptNode = question.querySelector('.test-prompt');
+    promptNode.id = 'test-prompt-' + index;
+    promptNode.textContent = prompt;
+    const group = question.querySelector('.test-options');
+    group.setAttribute('aria-labelledby', promptNode.id);
+    const feedback = question.querySelector('.test-feedback');
+    function reveal(choice) {
+      [...group.children].forEach((button, option) => {
+        button.disabled = true;
+        if (option === correct) {
+          button.classList.add('correct');
+          button.textContent += ' ✓';
+        } else if (option === choice) {
+          button.classList.add('incorrect');
+          button.textContent += ' ✗';
+        }
+      });
+      feedback.textContent = (choice === correct ? 'Doğru. ' : 'Yanlış. Doğru cevap ' + 'ABCDE'[correct] + ') ' + options[correct] + '. ') + explanation;
+    }
+    options.forEach((option, choice) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'test-option';
+      button.textContent = 'ABCDE'[choice] + ') ' + option;
+      button.addEventListener('click', () => {
+        attempt[index] = choice;
+        save('test-v1-' + activeTest, JSON.stringify(attempt));
+        reveal(choice);
+        updateTestScore();
+        feedback.focus();
+      });
+      group.append(button);
+    });
+    if (Object.hasOwn(attempt, index)) reveal(attempt[index]);
+    testQuestions.append(question);
+  });
+  updateTestScore();
+}
+tests.forEach(([name], index) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = (index + 1) + '. ' + name;
+  button.addEventListener('click', () => {
+    activeTest = index;
+    renderTest();
+  });
+  testPicker.append(button);
+});
+testReset.addEventListener('click', () => {
+  attempts[activeTest] = {};
+  save('test-v1-' + activeTest, '{}');
+  renderTest();
+  testPicker.children[activeTest].focus();
+});
+renderTest();
+
+const canvas = document.querySelector('#helix');
+const context = canvas.getContext('2d');
+context.scale(2, 2);
+function strand(x, sign) {
+  return 112 + (x - 215) * -.17 + Math.sin(x / 27) * 54 * sign;
+}
+function backbone(sign, color) {
+  context.beginPath();
+  context.strokeStyle = color;
+  context.lineWidth = 3;
+  for (let x = 26; x <= 403; x++) {
+    if (x === 26) context.moveTo(x, strand(x, sign));
+    else context.lineTo(x, strand(x, sign));
+  }
+  context.stroke();
+}
+for (let x = 11; x < 430; x += 15) {
+  for (let y = 13; y < 215; y += 15) {
+    context.fillStyle = '#ffffff20';
+    context.fillRect(x, y, 1, 1);
+  }
+}
+backbone(-1, '#78b8aa');
+for (let x = 32; x < 401; x += 10) {
+  context.strokeStyle = x % 3 === 0 ? '#f4bd7f' : '#c5f186';
+  context.globalAlpha = .76;
+  context.lineWidth = 1.6;
+  context.beginPath();
+  context.moveTo(x, strand(x, 1));
+  context.lineTo(x, strand(x, -1));
+  context.stroke();
+}
+context.globalAlpha = 1;
+backbone(1, '#d7fb9d');
+</script>
+<script src="soru-bankasi-veri.js"></script>
+<script src="soru-gerekceleri.js"></script>
+<script src="soru-bankasi.js"></script>
+</body>
+</html>
